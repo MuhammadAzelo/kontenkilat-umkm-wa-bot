@@ -1,0 +1,25 @@
+{
+  "name": "kontenkilat-umkm-wa-bot",
+  "version": "1.0.0",
+  "description": "Chatbot AI WhatsApp KontenKilat UMKM dengan Gemini API, pemroses video FFmpeg, Baileys, dan panel evaluasi uji UMKM",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "dev": "node --no-warnings --watch src/server.js",
+    "test": "node --no-warnings --test test/*.test.js"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@google/genai": "^3.8.0",
+    "@whiskeysockets/baileys": "^7.3.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.0.0",
+    "node-cron": "^3.0.3",
+    "pino": "^10.4.0",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

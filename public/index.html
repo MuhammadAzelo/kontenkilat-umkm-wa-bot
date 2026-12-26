@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KontenKilat UMKM | Asisten Alur Produksi &amp; Chatbot WhatsApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <div class="app-shell">
+    <header class="wa-header">
+      <div class="wa-header-left">
+        <div class="wa-avatar" aria-hidden="true">KK</div>
+        <div class="wa-header-info">
+          <h1>KontenKilat Bot</h1>
+          <p class="wa-subtitle">
+            <span id="header-status-dot" class="status-dot" aria-hidden="true"></span>
+            <span id="header-status-text">Online • Asisten Semua Jenis UMKM</span>
+          </p>
+        </div>
+      </div>
+
+      <button type="button" id="btn-header-wa" class="wa-pill-btn" aria-label="Buka koneksi WhatsApp">
+        <span id="header-wa-badge">UNIVERSAL</span>
+      </button>
+    </header>
+
+    <main id="main-content" class="app-main">
+      <!-- TAB 1: CHAT WA -->
+      <section
+        id="panel-chat"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="nav-chat"
+      >
+        <div class="chat-panel-inner">
+          <div id="chat-messages" class="wa-chat-stream" aria-live="polite">
+            <div class="chat-date-wrap">
+              <span class="chat-date-pill">Hari Ini • 08.00 WIB</span>
+            </div>
+            <div class="bubble-row is-bot">
+              <div class="wa-bubble wa-bubble-bot">
+                <p class="bubble-sender">KontenKilat Bot • 08.00</p>
+                <p>Assalamu'alaikum! Selamat datang di <strong>KontenKilat UMKM</strong>.</p>
+                <p class="mt-xs">Saya siap bantu semua jenis usaha membuat video promosi harian <strong>&lt; 15 menit</strong> tanpa ribet edit dan bebas bising jalanan.</p>
+                <p class="mt-xs bubble-cta-text">Apa nama usaha Anda dan kategori usahanya? Pilih cepat di bawah atau ketik langsung.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-replies-bar" aria-label="Pilih kategori usaha cepat">
+            <button type="button" class="quick-chip" data-category="kuliner">Kuliner/Makanan</button>
+            <button type="button" class="quick-chip" data-category="minuman">Minuman/Kopi</button>
+            <button type="button" class="quick-chip" data-category="fashion">Fashion/Aksesoris</button>
+            <button type="button" class="quick-chip" data-category="jasa">Jasa/Bengkel/Salon</button>
+            <button type="button" class="quick-chip" data-category="elektronik">Elektronik/Toko</button>
+            <button type="button" class="quick-chip" data-category="kustom">Usaha Kustom</button>
+          </div>
+
+          <form id="chat-form" class="wa-composer">
+            <label for="chat-input" class="sr-only">Ketik nama usaha atau perintah WhatsApp</label>
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Ketik nama usaha Anda atau perintah (!ide, !proses)..."
+              autocomplete="off"
+            />
+            <button type="submit" id="btn-chat-send" class="wa-send-btn" aria-label="Kirim pesan">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 2 11 13" />
+                <path d="M22 2 15 22 11 13 2 9 22 2z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 2: SHOT-LIST (Panduan 4 Adegan) -->
+      <section
+        id="panel-shotlist"
+        class="tab-panel panel-padded"
+        role="tabpanel"
+        aria-labelledby="nav-shotlist"
+        hidden
+      >
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Kartu 4 Adegan Siap Rekam</h2>
+              <p class="muted">Durasi 3 sampai 5 dtk/klip • Total &lt; 15 menit</p>
+            </div>
+            <button type="button" id="btn-shuffle-idea" class="btn btn-soft btn-compact">
+              Acak Ide Lain
+            </button>
+          </div>
+
+          <form id="profile-form" class="stack-form">
+            <div class="field-group">
+              <label for="input-business-name">Nama Usaha Anda</label>
+              <input
+                id="input-business-name"
+                type="text"
+                value="Usaha Saya"
+                placeholder="Contoh: Bengkel Maju Jaya / Kopi Senja"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="select-category">Kategori Usaha</label>
+              <select id="select-category">
+                <option value="kuliner">Kuliner / Makanan</option>
+                <option value="minuman">Minuman / Kopi</option>
+                <option value="fashion">Fashion / Aksesoris / Ritel</option>
+                <option value="jasa">Jasa / Bengkel / Salon / Layanan</option>
+                <option value="elektronik">Elektronik / Toko Serba Ada</option>
+                <option value="kustom">Usaha Kustom Lainnya</option>
+              </select>
+            </div>
+
+            <button type="submit" id="btn-save-profile" class="btn btn-wa-dark btn-full">
+              Simpan Profil &amp; Sesuaikan 4 Adegan
+            </button>
+          </form>
+
+          <div class="progress-block">
+            <div class="progress-row">
+              <span class="progress-label">Progres Rekaman</span>
+              <span id="shot-progress-badge" class="pill-soft">0/4 Klip</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="shot-progress-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+
+            <div class="timer-row">
+              <span class="progress-label">Timer Target Cepat</span>
+              <div class="timer-controls">
+                <span id="countdown-display" class="timer-box mono">15:00</span>
+                <button type="button" id="btn-timer-toggle" class="btn btn-wa-dark btn-compact">Mulai</button>
+                <button type="button" id="btn-timer-reset" class="btn btn-outline btn-compact">Reset</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tips-card">
+          <h3>Tips Praktis Universal (Semua Usaha)</h3>
+          <div class="tips-tags">
+            <span>Atur pencahayaan</span>
+            <span>Rekam di jeda suara bising</span>
+            <span>Maksimal 2x take</span>
+          </div>
+        </article>
+
+        <div id="shotlist-cards" class="shot-cards-list">
+          <div class="state-box">Memuat kartu 4 adegan...</div>
+        </div>
+
+        <button type="button" id="btn-goto-upload" class="btn btn-wa-green btn-full">
+          Lanjut ke Proses AI Video
+        </button>
+      </section>
+
+      <!-- TAB 3: PROSES AI (Unggah & Pembersih Video FFmpeg) -->
+      <section
+        id="panel-upload"
+        class="tab-panel panel-padded"
+        role="tabpanel"
+        aria-labelledby="nav-upload"
+        hidden
+      >
+        <article class="card">
+          <h2>Unggah &amp; Pembersih Video Kilat</h2>
+          <p class="muted">Kirim 1 sampai 4 klip mentah dari HP, FFmpeg dan AI bereskan suara bising serta teks layarnya.</p>
+
+          <form id="upload-video-form" class="stack-form mt-sm">
+            <div class="field-group">
+              <label for="video-input">Pilih Klip Mentah dari Galeri HP / Komputer (MP4, MOV, WebM)</label>
+              <input id="video-input" type="file" accept="video/*" />
+            </div>
+
+            <div class="upload-actions">
+              <button type="submit" id="btn-upload-clip" class="btn btn-wa-dark">Unggah Klip</button>
+              <button type="button" id="btn-sim-clips" class="btn btn-outline">Gunakan Klip Simulasi</button>
+            </div>
+          </form>
+
+          <p id="selected-files-info" class="clip-status-line">Belum ada klip mentah di sesi ini.</p>
+        </article>
+
+        <article class="card">
+          <h3>Fitur Otomatis AI</h3>
+          <form id="options-form" class="options-list">
+            <label class="option-item" for="opt-noise">
+              <span>
+                <strong>AI Noise Reduction</strong>
+                <small>Peredam suara kendaraan, angin, dan bising</small>
+              </span>
+              <input id="opt-noise" type="checkbox" checked />
+            </label>
+
+            <label class="option-item" for="opt-cut">
+              <span>
+                <strong>Pemotong Jeda Hening Otomatis</strong>
+                <small>Buang bagian kosong agar video padat</small>
+              </span>
+              <input id="opt-cut" type="checkbox" checked />
+            </label>
+
+            <label class="option-item" for="opt-caption">
+              <span>
+                <strong>Auto-Caption Teks Besar</strong>
+                <small>Teks jelas dan mudah dibaca di layar HP</small>
+              </span>
+              <input id="opt-caption" type="checkbox" checked />
+            </label>
+
+            <div class="field-group">
+              <label for="input-overlay-text">Teks Layar Video 9:16</label>
+              <input id="input-overlay-text" type="text" placeholder="Halo pelanggan Usaha Saya! Kami siap melayani" />
+            </div>
+
+            <button type="submit" id="btn-process-video" class="btn btn-wa-dark btn-full">
+              Proses Video Sekarang
+            </button>
+          </form>
+        </article>
+
+        <article id="processing-box" class="card card-processing" hidden>
+          <p id="process-status-text" class="processing-title">Memproses video dengan FFmpeg (noise reduction, potong jeda, crop 9:16)...</p>
+          <div class="progress-track mt-xs" aria-hidden="true">
+            <div id="process-bar" class="progress-fill" style="width: 35%"></div>
+          </div>
+        </article>
+
+        <article id="result-box" class="card card-result" hidden>
+          <div class="card-head">
+            <span class="pill-soft">Video Siap Unggah (HD 9:16)</span>
+            <span id="result-duration-badge" class="muted mono">-</span>
+          </div>
+
+          <div class="video-stage">
+            <video id="result-video" controls preload="metadata" width="220" height="391"></video>
+          </div>
+
+          <div class="result-stats">
+            <div class="stat-cell">
+              <strong id="stat-raw-dur">-</strong>
+              <span>Durasi Mentah</span>
+            </div>
+            <div class="stat-cell">
+              <strong id="stat-out-dur">-</strong>
+              <span>Hasil Padat</span>
+            </div>
+            <div class="stat-cell">
+              <strong id="stat-session-time">-</strong>
+              <span>Waktu Sesi</span>
+            </div>
+          </div>
+
+          <div class="caption-box">
+            <span class="caption-label">Caption Siap Unggah (Reels &amp; TikTok):</span>
+            <p id="result-caption-text"></p>
+          </div>
+
+          <div class="result-actions">
+            <a id="btn-download-video" href="#" download class="btn btn-wa-green">Unduh Video MP4</a>
+            <button type="button" id="btn-copy-caption" class="btn btn-wa-dark">Salin Caption</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 4: PAKET (Langganan Transparan & Etika Bisnis Islam) -->
+      <section
+        id="panel-pricing"
+        class="tab-panel panel-padded"
+        role="tabpanel"
+        aria-labelledby="nav-pricing"
+        hidden
+      >
+        <article class="trial-hero-card">
+          <span class="trial-badge">Semua Jenis Usaha</span>
+          <h2>Uji Coba Gratis 3 Hari</h2>
+          <p>Cocok untuk kuliner, minuman, fashion, jasa, bengkel, salon, hingga toko ritel. Tanpa biaya di muka.</p>
+
+          <form id="trial-form" class="trial-quick-form">
+            <div class="field-group">
+              <label for="trial-name" class="label-light">Nama Usaha</label>
+              <input id="trial-name" type="text" required placeholder="Contoh: Kopi Senja / Bengkel Maju" />
+            </div>
+            <div class="field-group">
+              <label for="trial-package" class="label-light">Pilihan Paket</label>
+              <select id="trial-package">
+                <option value="trial_3_hari" selected>Uji Coba Gratis 3 Hari (Rp0)</option>
+                <option value="paket_hemat">Paket Hemat (Rp50.000 / minggu)</option>
+                <option value="paket_pro">Paket Pro (Rp100.000 / minggu)</option>
+              </select>
+            </div>
+            <button type="submit" id="btn-register-trial" class="btn btn-wa-green btn-full">
+              Daftar Uji Coba Gratis Sekarang
+            </button>
+          </form>
+        </article>
+
+        <article class="card">
+          <h3>Paket Langganan Transparan</h3>
+          <div class="tier-stack">
+            <div class="tier-card">
+              <div>
+                <strong>Paket Hemat</strong>
+                <p class="muted">1 konten/hari • Shot-List &amp; AI Noise Reduction</p>
+              </div>
+              <div class="tier-price-box">
+                <strong class="mono">Rp50.000</strong>
+                <span>/ minggu</span>
+              </div>
+            </div>
+
+            <div class="tier-card tier-card-pro">
+              <div>
+                <span class="pill-dark">Paling Lengkap</span>
+                <strong>Paket Pro</strong>
+                <p class="muted">2 konten/hari • Full AI Cut &amp; Auto-Caption</p>
+              </div>
+              <div class="tier-price-box">
+                <strong class="mono">Rp100.000</strong>
+                <span>/ minggu</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Kenapa Beda dari Edit Manual?</h3>
+          <ul class="benefit-list">
+            <li><strong>Tanpa merangkai prompt AI sendiri:</strong> panduan 4 adegan langsung dikirim tiap pagi pukul 08.00 WIB.</li>
+            <li><strong>Langsung jalan via WhatsApp:</strong> tidak perlu instal aplikasi edit berat atau belajar editing rumit.</li>
+            <li><strong>Fleksibel untuk semua UMKM:</strong> cukup 1 orang tim kecil atau pemilik usaha sendiri.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Nilai Etika Bisnis Islam</h3>
+          <div class="ethics-stack">
+            <div class="ethics-card">
+              <strong>Shiddiq (Jujur &amp; Transparan)</strong>
+              <p>Harga, jumlah konten, dan estimasi waktu pengerjaan dijelaskan terbuka sejak awal.</p>
+            </div>
+            <div class="ethics-card">
+              <strong>Bebas Gharar (Tanpa Biaya Tersembunyi)</strong>
+              <p>Tidak ada potongan mendadak atau biaya tambahan di luar paket yang disepakati.</p>
+            </div>
+            <div class="ethics-card">
+              <strong>Ta'awun (Saling Membantu Usaha Kecil)</strong>
+              <p>Meringankan beban kerja UMKM agar dapat berpromosi secara konsisten dan halal.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>Pendaftar Trial &amp; Paket</h3>
+            <span id="trial-count-badge" class="pill-soft">0 usaha</span>
+          </div>
+          <div id="trials-empty" class="state-box">
+            Belum ada pendaftaran. Daftar lewat formulir di atas atau kirim <code class="mono">!trial</code> dari WhatsApp.
+          </div>
+          <ul id="trials-list" class="simple-list" hidden></ul>
+        </article>
+      </section>
+
+      <!-- TAB 5: KONEKSI WA (QR Baileys, Pairing & Broadcast Pagi) -->
+      <section
+        id="panel-koneksi"
+        class="tab-panel panel-padded"
+        role="tabpanel"
+        aria-labelledby="nav-koneksi"
+        hidden
+      >
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Tautkan WhatsApp Asli (Baileys)</h2>
+              <p class="muted">Scan QR atau pakai Kode Pairing agar bot langsung membalas chat pribadi dan grup WhatsApp Anda.</p>
+            </div>
+            <span id="wa-mode-badge" class="pill-soft">Mode: -</span>
+          </div>
+
+          <div id="wa-loading" class="state-box">Memuat status koneksi WhatsApp...</div>
+          <div id="wa-error" class="state-box state-error" hidden>
+            <p id="wa-error-text">Gagal memuat status koneksi.</p>
+            <button type="button" id="btn-retry-wa" class="btn btn-outline">Muat Ulang</button>
+          </div>
+
+          <div id="wa-content" hidden>
+            <dl class="wa-meta-grid">
+              <div>
+                <dt>Status</dt>
+                <dd id="wa-status-label">Terputus</dd>
+              </div>
+              <div>
+                <dt>Nomor Tertaut</dt>
+                <dd id="wa-connected-phone" class="mono">Belum terhubung</dd>
+              </div>
+              <div>
+                <dt>Gemini AI</dt>
+                <dd id="wa-ai-status">-</dd>
+              </div>
+              <div>
+                <dt>Jadwal Pagi</dt>
+                <dd id="wa-cron-schedule" class="mono">0 8 * * * (WIB)</dd>
+              </div>
+            </dl>
+
+            <div id="wa-last-error" class="state-box state-error mt-xs" hidden></div>
+
+            <div id="qr-container" class="qr-box" hidden>
+              <img id="qr-image" alt="Kode QR WhatsApp untuk ditautkan dari ponsel" width="220" height="220" />
+              <p class="muted">Buka WhatsApp di HP &gt; Perangkat Tertaut &gt; Pindai kode QR ini.</p>
+            </div>
+
+            <div id="pairing-result" class="pairing-box" hidden>
+              <span>Masukkan kode pairing ini di WhatsApp &gt; Perangkat Tertaut:</span>
+              <p id="pairing-code-value" class="pairing-code mono"></p>
+            </div>
+
+            <div class="wa-btn-stack">
+              <button type="button" id="btn-wa-connect" class="btn btn-wa-dark btn-full">Hubungkan / Tampilkan QR</button>
+              <div class="two-col-btns">
+                <button type="button" id="btn-wa-disconnect" class="btn btn-outline">Putuskan</button>
+                <button type="button" id="btn-wa-logout" class="btn btn-danger-outline">Reset Sesi</button>
+              </div>
+            </div>
+
+            <form id="pairing-form" class="stack-form mt-md">
+              <div class="field-group">
+                <label for="pairing-phone">Atau tautkan lewat Kode Pairing</label>
+                <input id="pairing-phone" type="tel" inputmode="numeric" placeholder="Contoh: 081234567890" />
+              </div>
+              <button type="submit" class="btn btn-outline btn-full">Minta Kode Pairing</button>
+            </form>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Uji Kirim Panduan Pagi (08.00 WIB)</h3>
+          <p class="muted">Kirim kartu 4 adegan pagi ke seluruh UMKM terdaftar sekarang.</p>
+          <button type="button" id="btn-broadcast-morning" class="btn btn-wa-green btn-full mt-sm">
+            Kirim Panduan Pagi Sekarang
+          </button>
+          <p id="broadcast-feedback" class="clip-status-line" aria-live="polite"></p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>Nomor Penguji Simulator</h3>
+            <button type="button" id="btn-sim-clear" class="btn btn-danger-outline btn-compact">Bersihkan Chat</button>
+          </div>
+          <form id="sim-phone-form" class="stack-form">
+            <div class="field-group">
+              <label for="sim-phone-input">Nomor Simulasi Chat WA</label>
+              <input id="sim-phone-input" type="tel" inputmode="numeric" value="081111111111" />
+            </div>
+            <button type="submit" class="btn btn-outline btn-full">Ganti Nomor Penguji</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>Usaha UMKM Terdaftar</h3>
+            <span id="profile-count" class="pill-soft">0 usaha</span>
+          </div>
+          <div id="profiles-empty" class="state-box">
+            Belum ada usaha terdaftar. Mulai dari tab Chat WA atau kirim <code class="mono">!daftar</code> di WhatsApp.
+          </div>
+          <ul id="profiles-list" class="simple-list" hidden></ul>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (5 Tab: Chat WA, Shot-List, Proses AI, Paket, Koneksi) -->
+    <nav class="bottom-nav" aria-label="Navigasi utama aplikasi">
+      <div class="bottom-nav-list" role="tablist">
+        <button type="button" role="tab" id="nav-chat" class="nav-btn is-active" aria-selected="true" aria-controls="panel-chat" data-panel="chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Chat WA</span>
+        </button>
+
+        <button type="button" role="tab" id="nav-shotlist" class="nav-btn" aria-selected="false" aria-controls="panel-shotlist" data-panel="shotlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M8 7h8M8 12h8M8 17h5" />
+          </svg>
+          <span>Shot-List</span>
+        </button>
+
+        <button type="button" role="tab" id="nav-upload" class="nav-btn" aria-selected="false" aria-controls="panel-upload" data-panel="upload">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Proses AI</span>
+        </button>
+
+        <button type="button" role="tab" id="nav-pricing" class="nav-btn" aria-selected="false" aria-controls="panel-pricing" data-panel="pricing">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" />
+            <circle cx="7" cy="7" r="1.5" />
+          </svg>
+          <span>Paket</span>
+        </button>
+
+        <button type="button" role="tab" id="nav-koneksi" class="nav-btn" aria-selected="false" aria-controls="panel-koneksi" data-panel="koneksi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="3" rx="1" />
+            <rect width="7" height="7" x="3" y="14" rx="1" />
+            <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6" />
+          </svg>
+          <span>QR WA</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
